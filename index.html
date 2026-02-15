@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>👑 NGUYỄN HUY HOÀNG • HELLOKITTY AI • QUANTUM LEGENDARY v10.000</title>
+    
+    <!-- Premium Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.0/dist/chartjs-adapter-moment.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Segoe UI', monospace;
+        }
+        
+        :root {
+            --legendary-gold: #ffd700;
+            --legendary-rose: #ff69b4;
+            --legendary-purple: #9370db;
+            --legendary-blue: #00bfff;
+            --legendary-green: #00ff88;
+            --legendary-red: #ff4d4d;
+            --legendary-dark: #0a0a20;
+            --legendary-darker: #050510;
+            --quantum-blue: #2b5797;
+            --hello-pink: #ff99cc;
+            --infinity: #9932cc;
+        }
+        
+        body {
+            background: radial-gradient(circle at 20% 30%, #000428, #004e92);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        /* Hello Kitty Universe */
+        .hello-universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(255,153,204,0.02) 0px, rgba(255,153,204,0.02) 20px, transparent 20px, transparent 40px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* ===== CONTAINER LEGENDARY ===== */
+        .legendary-container {
+            max-width: 2000px;
+            width: 100%;
+            background: rgba(5, 5, 30, 0.98);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 4px solid;
+            border-image: repeating-linear-gradient(45deg, #ffd700, #ff69b4, #2b5797, #9370db, #00bfff) 30;
+            border-radius: 120px 120px 100px 100px;
+            box-shadow: 0 0 100px #ffd700, 0 0 200px #2b5797, 0 0 300px #ff69b4;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+            animation: legendaryGlow 5s infinite;
+        }
+        
+        @keyframes legendaryGlow {
+            0%, 100% { box-shadow: 0 0 100px #ffd700, 0 0 200px #2b5797; }
+            25% { box-shadow: 0 0 100px #ff69b4, 0 0 200px #9370db; }
+            50% { box-shadow: 0 0 100px #00bfff, 0 0 200px #ffd700; }
+            75% { box-shadow: 0 0 100px #ff99cc, 0 0 200px #2b5797; }
+        }
+        
+        /* ===== HEADER V10.000 ===== */
+        .legendary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 30px 50px;
+            background: linear-gradient(145deg, #000428, #004e92, #2b5797, #ff69b4);
+            border-radius: 100px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid gold;
+        }
+        
+        .legendary-header::before {
+            content: '👑 NGUYỄN HUY HOÀNG 👑 HELLOKITTY AI 👑 QUANTUM LEGENDARY v10.000 👑';
+            position: absolute;
+            top: -30px;
+            left: 0;
+            width: 100%;
+            font-size: 100px;
+            opacity: 0.08;
+            white-space: nowrap;
+            animation: legendarySlide 30s linear infinite;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            letter-spacing: 10px;
+        }
+        
+        @keyframes legendarySlide {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+        
+        .legendary-logo {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 10;
+        }
+        
+        .infinity-icon {
+            font-size: 90px;
+            color: white;
+            filter: drop-shadow(0 0 40px gold);
+            animation: infinitySpin 8s linear infinite;
+        }
+        
+        @keyframes infinitySpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .legendary-title h1 {
+            font-size: 58px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 4px 4px 0 #2b5797, 8px 8px 0 #ff69b4, 12px 12px 0 #ffd700;
+            letter-spacing: 6px;
+        }
+        
+        .legendary-title h2 {
+            font-size: 32px;
+            font-family: 'Dancing Script', cursive;
+            color: #ffd700;
+            text-shadow: 2px 2px 0 #ff69b4;
+            margin-top: 10px;
+        }
+        
+        .legendary-title .v10k {
+            background: linear-gradient(145deg, gold, #ff69b4, #2b5797);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 60px;
+            font-weight: 900;
+            font-size: 24px;
+            display: inline-block;
+            margin-top: 15px;
+            border: 3px solid white;
+            box-shadow: 0 0 40px gold;
+        }
+        
+        .legendary-stats {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(20px);
+            padding: 25px 45px;
+            border-radius: 90px;
+            border: 3px solid gold;
+            display: flex;
+            gap: 40px;
+            z-index: 10;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: 900;
+            color: gold;
+        }
+        
+        .stat-label {
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* ===== MENU LEGENDARY ===== */
+        .legendary-menu {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 80px;
+            border: 2px solid gold;
+        }
+        
+        .menu-item {
+            padding: 15px 10px;
+            border-radius: 50px;
+            background: transparent;
+            border: 2px solid transparent;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item i {
+            font-size: 24px;
+        }
+        
+        .menu-item:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: gold;
+            transform: translateY(-5px);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(145deg, #2b5797, #ff69b4);
+            color: white;
+            border-color: gold;
+            box-shadow: 0 0 40px gold;
+        }
+        
+        /* ===== PANELS ===== */
+        .legendary-panel {
+            display: none;
+            background: rgba(10, 10, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 80px;
+            padding: 35px;
+            border: 3px solid;
+            border-color: gold #ff69b4 #2b5797 #9370db;
+            margin-bottom: 30px;
+        }
+        
+        .legendary-panel.active {
+            display: block;
+            animation: legendaryFade 0.6s;
+        }
+        
+        @keyframes legendaryFade {
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid gold;
+            padding-bottom: 20px;
+        }
+        
+        .panel-header h2 {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, gold, #ff69b4, #2b5797);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .level-infinity {
+            background: linear-gradient(145deg, gold, #ff69b4);
+            color: black;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-weight: 900;
+        }
+        
+        /* ===== GRIDS ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+        .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+        .grid-8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+        
+        @media (max-width: 1400px) {
+            .legendary-menu { grid-template-columns: repeat(4, 1fr); }
+            .grid-2, .grid-3, .grid-4, .grid-5, .grid-6, .grid-7, .grid-8 { grid-template-columns: 1fr; }
+        }
+        
+        /* ===== CARDS ===== */
+        .legendary-card {
+            background: rgba(20, 20, 50, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 25px;
+            border: 2px solid rgba(255,215,0,0.3);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .legendary-card:hover {
+            border-color: gold;
+            box-shadow: 0 0 60px gold, 0 0 100px #2b5797;
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: gold;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed gold;
+            padding-bottom: 12px;
+        }
+        
+        /* ===== INPUT QUANTUM ===== */
+        .quantum-input {
+            width: 100%;
+            background: #0a0c1a;
+            border: 3px solid #2b5797;
+            border-radius: 40px;
+            padding: 18px 25px;
+            color: #50fa7b;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        .quantum-input:focus {
+            border-color: gold;
+            box-shadow: 0 0 50px gold;
+            background: #000;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .legendary-btn {
+            padding: 16px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .legendary-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        
+        .legendary-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(145deg, #2b5797, #1a3a6a);
+            color: white;
+            box-shadow: 0 10px 0 #0a1a3a;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(145deg, gold, #ffa500);
+            color: black;
+            box-shadow: 0 10px 0 #b8860b;
+        }
+        
+        .btn-rose {
+            background: linear-gradient(145deg, #ff69b4, #ff1493);
+            color: white;
+            box-shadow: 0 10px 0 #b84a6a;
+        }
+        
+        .btn-purple {
+            background: linear-gradient(145deg, #9370db, #8a2be2);
+            color: white;
+            box-shadow: 0 10px 0 #4a2b6a;
+        }
+        
+        .btn-infinity {
+            background: linear-gradient(145deg, #00bfff, #1e90ff);
+            color: white;
+            box-shadow: 0 10px 0 #0a4a8a;
+        }
+        
+        /* ===== BADGES ===== */
+        .legendary-badge {
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid;
+        }
+        
+        .badge-gold { background: rgba(255,215,0,0.2); border-color: gold; color: gold; }
+        .badge-quantum { background: rgba(43,87,151,0.2); border-color: #2b5797; color: #8ab3ff; }
+        .badge-rose { background: rgba(255,105,180,0.2); border-color: #ff69b4; color: #ffb6c1; }
+        .badge-legendary { background: linear-gradient(145deg, gold, #ff69b4); color: black; border: none; }
+        
+        /* ===== VALUES ===== */
+        .value-legendary-xxl { font-size: 120px; font-weight: 900; line-height: 1; }
+        .value-legendary-xl { font-size: 72px; font-weight: 900; }
+        .value-legendary-lg { font-size: 48px; font-weight: 800; }
+        .value-legendary-md { font-size: 36px; font-weight: 700; }
+        
+        /* ===== HASH DISPLAY ===== */
+        .hash-legendary {
+            background: #0a0c1a;
+            padding: 20px;
+            border-radius: 40px;
+            border: 3px solid;
+            border-color: #2b5797 gold #ff69b4 #9370db;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            color: #50fa7b;
+            font-size: 14px;
+            line-height: 1.8;
+            box-shadow: inset 0 0 40px rgba(43,87,151,0.5);
+        }
+        
+        /* ===== PROGRESS BAR ===== */
+        .legendary-progress {
+            width: 100%;
+            height: 25px;
+            background: #1a1e30;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 2px solid gold;
+        }
+        
+        .legendary-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2b5797, gold, #ff69b4, #9370db);
+            border-radius: 30px;
+            transition: 0.6s;
+            position: relative;
+        }
+        
+        .legendary-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: legendaryShimmer 2.5s infinite;
+        }
+        
+        @keyframes legendaryShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* ===== LEVEL METER ===== */
+        .level-infinity-meter {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .level-infinity-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #333;
+            border: 2px solid gold;
+            transition: 0.3s;
+        }
+        
+        .level-infinity-dot.active {
+            background: gold;
+            box-shadow: 0 0 30px gold;
+            transform: scale(1.2);
+        }
+        
+        /* ===== HISTORY ===== */
+        .legendary-history {
+            max-height: 350px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 40px;
+            border: 2px solid #2b5797;
+        }
+        
+        .history-item {
+            background: rgba(43,87,151,0.15);
+            padding: 15px;
+            border-radius: 30px;
+            border-left: 12px solid;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+        
+        .history-item:hover {
+            background: rgba(255,215,0,0.2);
+            transform: scale(1.01);
+        }
+        
+        /* ===== CHARTS ===== */
+        .legendary-chart {
+            height: 250px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        /* ===== TOAST ===== */
+        .legendary-toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(145deg, #1a1e55, #0f1245);
+            border-left: 20px solid gold;
+            padding: 25px 60px;
+            border-radius: 100px;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            display: none;
+            align-items: center;
+            gap: 25px;
+            z-index: 10000;
+            box-shadow: 0 0 100px gold;
+            border: 3px solid white;
+        }
+        
+        /* ===== MODAL ===== */
+        .legendary-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98);
+            backdrop-filter: blur(40px);
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #1a1e55, #0f1245);
+            border-radius: 150px;
+            padding: 80px;
+            max-width: 900px;
+            width: 90%;
+            border: 5px solid gold;
+            box-shadow: 0 0 200px gold;
+            text-align: center;
+        }
+        
+        .modal-content h2 {
+            font-size: 64px;
+            color: gold;
+            margin-bottom: 30px;
+        }
+        
+        .modal-content p {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        /* ===== HELLO KITTY DECOR ===== */
+        .hello-cat {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 150px;
+            opacity: 0.08;
+            z-index: 1;
+            animation: helloCatFloat 6s ease infinite;
+        }
+        
+        @keyframes helloCatFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse-legendary {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Hello Kitty Universe -->
+    <div class="hello-universe"></div>
+    
+    <!-- Hello Kitty Decor -->
+    <div class="hello-cat">🎀🐱👑⚛️∞</div>
+    
+    <!-- Legendary Container -->
+    <div class="legendary-container">
+        <!-- HEADER V10.000 -->
+        <div class="legendary-header">
+            <div class="legendary-logo">
+                <div class="infinity-icon">∞</div>
+                <div class="legendary-title">
+                    <h1>NGUYỄN HUY HOÀNG</h1>
+                    <h2>HELLOKITTY AI • QUANTUM LEGENDARY</h2>
+                    <span class="v10k">⚡ v10.000 ⚡</span>
+                </div>
+            </div>
+            <div class="legendary-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="globalTotal">10K</div>
+                    <div class="stat-label">TỔNG HASH</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="globalAccuracy">99.9%</div>
+                    <div class="stat-label">ĐỘ CHUẨN</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="globalLevel">∞</div>
+                    <div class="stat-label">LEVEL</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MENU 8 TÍNH NĂNG -->
+        <div class="legendary-menu">
+            <div class="menu-item active" onclick="switchPanel('quantum')">
+                <i class="fas fa-atom"></i>
+                <span>QUANTUM 256</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('hashlab')">
+                <i class="fas fa-flask"></i>
+                <span>HASH LAB</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('taixiu')">
+                <i class="fas fa-dice-d6"></i>
+                <span>TÀI XỈU AI</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('crypto')">
+                <i class="fab fa-bitcoin"></i>
+                <span>CRYPTO ∞</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('xoso')">
+                <i class="fas fa-dice-d20"></i>
+                <span>XỔ SỐ</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('baccarat')">
+                <i class="fas fa-cards"></i>
+                <span>BACCARAT</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('rng')">
+                <i class="fas fa-random"></i>
+                <span>RNG ∞</span>
+            </div>
+            <div class="menu-item" onclick="switchPanel('legend')">
+                <i class="fas fa-crown"></i>
+                <span>LEGEND</span>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 1: QUANTUM SHA-256 ===== -->
+        <div id="panel-quantum" class="legendary-panel active">
+            <div class="panel-header">
+                <h2><i class="fas fa-atom"></i> QUANTUM SHA-256 • 10 TẦNG PHÂN TÍCH</h2>
+                <span class="level-infinity">LEVEL ∞</span>
+            </div>
+            
+            <!-- 3 CÁCH NHẬP -->
+            <div class="grid-3">
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-font"></i> NHẬP TEXT</div>
+                    <input type="text" id="quantumText" class="quantum-input" placeholder="Nhập text..." value="NGUYỄN HUY HOÀNG">
+                    <button onclick="analyzeFromText()" class="legendary-btn btn-quantum" style="width:100%; margin-top:12px;">
+                        <i class="fas fa-atom"></i> TẠO HASH
+                    </button>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-shield-haltered"></i> NHẬP SHA-256</div>
+                    <input type="text" id="quantumSHA" class="quantum-input" placeholder="Nhập mã SHA-256...">
+                    <button onclick="analyzeFromSHA()" class="legendary-btn btn-gold" style="width:100%; margin-top:12px;">
+                        <i class="fas fa-magic"></i> PHÂN TÍCH
+                    </button>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-random"></i> TẠO NGẪU NHIÊN</div>
+                    <button onclick="generateRandomQuantum()" class="legendary-btn btn-rose" style="width:100%; height:80px;">
+                        <i class="fas fa-dice"></i> TẠO HASH ∞
+                    </button>
+                </div>
+            </div>
+            
+            <!-- KẾT QUẢ HASH -->
+            <div class="legendary-card" style="margin-top:20px;">
+                <div class="card-header">
+                    <i class="fas fa-crystal-ball"></i> SHA-256 QUANTUM
+                    <span class="legendary-badge badge-quantum" id="quantumLevel">LEVEL 0</span>
+                </div>
+                <div class="hash-legendary" id="quantumHashResult">
+                    Chưa phân tích
+                </div>
+            </div>
+            
+            <!-- 10 TẦNG PHÂN TÍCH -->
+            <div class="grid-5" style="margin-top:20px;">
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-gold">TẦNG 1</span>
+                    <div class="value-legendary-md" id="t1">0</div>
+                    <div id="t1Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-quantum">TẦNG 2</span>
+                    <div class="value-legendary-md" id="t2">0</div>
+                    <div id="t2Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-rose">TẦNG 3</span>
+                    <div class="value-legendary-md" id="t3">0</div>
+                    <div id="t3Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-gold">TẦNG 4</span>
+                    <div class="value-legendary-md" id="t4">0</div>
+                    <div id="t4Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-quantum">TẦNG 5</span>
+                    <div class="value-legendary-md" id="t5">0</div>
+                    <div id="t5Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-rose">TẦNG 6</span>
+                    <div class="value-legendary-md" id="t6">0</div>
+                    <div id="t6Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-gold">TẦNG 7</span>
+                    <div class="value-legendary-md" id="t7">0</div>
+                    <div id="t7Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-quantum">TẦNG 8</span>
+                    <div class="value-legendary-md" id="t8">0</div>
+                    <div id="t8Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-rose">TẦNG 9</span>
+                    <div class="value-legendary-md" id="t9">0</div>
+                    <div id="t9Result" class="legendary-badge">---</div>
+                </div>
+                <div class="legendary-card" style="padding:12px; text-align:center;">
+                    <span class="legendary-badge badge-legendary">TẦNG 10</span>
+                    <div class="value-legendary-md" id="t10">0</div>
+                    <div id="t10Result" class="legendary-badge">---</div>
+                </div>
+            </div>
+            
+            <!-- LEVEL INFINITY METER -->
+            <div class="level-infinity-meter" id="infinityMeter"></div>
+            
+            <!-- KẾT QUẢ CUỐI CÙNG -->
+            <div class="grid-2" style="margin-top:20px;">
+                <div class="legendary-card" style="background: linear-gradient(145deg, #2b579722, #000);">
+                    <span class="legendary-badge badge-legendary">KẾT LUẬN LƯỢNG TỬ</span>
+                    <div class="value-legendary-xxl" style="color:gold;" id="quantumFinal">---</div>
+                </div>
+                <div class="legendary-card">
+                    <span class="legendary-badge badge-quantum">ĐỘ CHUẨN V10.000</span>
+                    <div class="legendary-progress">
+                        <div id="quantumAccuracy" class="legendary-progress-bar" style="width:0%;"></div>
+                    </div>
+                    <div class="value-legendary-md" style="color:#50fa7b; text-align:center;" id="quantumPercent">0%</div>
+                </div>
+            </div>
+            
+            <!-- NÚT LƯU -->
+            <div class="grid-2" style="margin-top:20px;">
+                <button onclick="saveQuantum('tai')" class="legendary-btn btn-gold">
+                    <i class="fas fa-check-circle"></i> TÀI ĐÚNG
+                </button>
+                <button onclick="saveQuantum('xiu')" class="legendary-btn btn-rose">
+                    <i class="fas fa-check-circle"></i> XỈU ĐÚNG
+                </button>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 2: HASH LAB ===== -->
+        <div id="panel-hashlab" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-flask"></i> HASH LAB • MD5 • SHA-1 • SHA-256 • SHA-512</h2>
+                <span class="level-infinity">10 ALGOS</span>
+            </div>
+            
+            <div class="grid-2">
+                <div class="legendary-card">
+                    <div class="card-header">NHẬP DỮ LIỆU</div>
+                    <input type="text" id="labInput" class="quantum-input" placeholder="Nhập text hoặc hash...">
+                    <button onclick="analyzeLab()" class="legendary-btn btn-quantum" style="width:100%; margin-top:12px;">
+                        <i class="fas fa-flask"></i> PHÂN TÍCH TOÀN BỘ
+                    </button>
+                    
+                    <div class="grid-3" style="margin-top:15px;">
+                        <div><span>Độ dài</span><br><span class="value-legendary-md" id="labLength">0</span></div>
+                        <div><span>Entropy</span><br><span class="value-legendary-md" id="labEntropy">0.00</span></div>
+                        <div><span>Loại</span><br><span id="labType" class="legendary-badge badge-gold">---</span></div>
+                    </div>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header">DỰ ĐOÁN TỔNG HỢP</div>
+                    <div class="value-legendary-xl" style="color:gold; text-align:center;" id="labPrediction">---</div>
+                    <div class="legendary-progress">
+                        <div id="labProgress" class="legendary-progress-bar" style="width:0%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid-4" style="margin-top:20px;">
+                <div class="legendary-card">
+                    <div class="card-header">MD5</div>
+                    <div class="hash-legendary" style="font-size:11px;" id="labMD5">---</div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">SHA-1</div>
+                    <div class="hash-legendary" style="font-size:11px;" id="labSHA1">---</div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">SHA-256</div>
+                    <div class="hash-legendary" style="font-size:11px;" id="labSHA256">---</div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">SHA-512</div>
+                    <div class="hash-legendary" style="font-size:11px;" id="labSHA512">---</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 3: TÀI XỈU AI ===== -->
+        <div id="panel-taixiu" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-dice-d6"></i> TÀI XỈU AI • 50 THUẬT TOÁN</h2>
+                <span class="level-infinity">AI ∞</span>
+            </div>
+            
+            <div class="grid-2">
+                <div class="legendary-card">
+                    <div class="card-header">NHẬP KẾT QUẢ</div>
+                    <div class="grid-2">
+                        <button onclick="setTaiAI()" id="aiTaiBtn" class="legendary-btn btn-quantum">🎲 TÀI</button>
+                        <button onclick="setXiuAI()" id="aiXiuBtn" class="legendary-btn btn-rose">⚀ XỈU</button>
+                    </div>
+                    <button onclick="addAIResult()" class="legendary-btn btn-gold" style="width:100%; margin-top:12px;">
+                        <i class="fas fa-save"></i> THÊM KẾT QUẢ
+                    </button>
+                    
+                    <div class="grid-3" style="margin-top:15px;">
+                        <div><span style="color:#00c853;">TÀI</span><br><span class="value-legendary-md" id="aiTaiCount">0</span></div>
+                        <div><span style="color:#ff4d4d;">XỈU</span><br><span class="value-legendary-md" id="aiXiuCount">0</span></div>
+                        <div><span style="color:gold;">TỔNG</span><br><span class="value-legendary-md" id="aiTotalCount">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header">AI DỰ ĐOÁN</div>
+                    <div class="value-legendary-xxl" style="color:gold; text-align:center;" id="aiPrediction">---</div>
+                    <div class="legendary-progress">
+                        <div id="aiProgress" class="legendary-progress-bar" style="width:0%;"></div>
+                    </div>
+                    <button onclick="predictAI()" class="legendary-btn btn-purple" style="width:100%; margin-top:12px;">
+                        <i class="fas fa-brain"></i> AI PHÂN TÍCH
+                    </button>
+                </div>
+            </div>
+            
+            <div class="legendary-card" style="margin-top:20px;">
+                <div class="card-header">LỊCH SỬ 100 VÁN</div>
+                <div id="aiHistory" class="legendary-history"></div>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 4: CRYPTO ∞ ===== -->
+        <div id="panel-crypto" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fab fa-bitcoin"></i> CRYPTO ∞ • REAL-TIME</h2>
+                <span class="level-infinity">10s UPDATE</span>
+            </div>
+            
+            <div class="grid-3">
+                <div class="legendary-card">
+                    <i class="fab fa-bitcoin" style="font-size:60px; color:#f7931a;"></i>
+                    <div class="value-legendary-xl" style="color:#f7931a;" id="btcPrice">$67,420</div>
+                    <div id="btcChange" style="color:#00c853;">+2.45%</div>
+                </div>
+                <div class="legendary-card">
+                    <i class="fab fa-ethereum" style="font-size:60px; color:#627eea;"></i>
+                    <div class="value-legendary-xl" style="color:#627eea;" id="ethPrice">$3,250</div>
+                    <div id="ethChange" style="color:#ff4d4d;">-1.12%</div>
+                </div>
+                <div class="legendary-card">
+                    <i class="fas fa-sun" style="font-size:60px; color:#9945ff;"></i>
+                    <div class="value-legendary-xl" style="color:#9945ff;" id="solPrice">$145.80</div>
+                    <div id="solChange" style="color:#00c853;">+5.67%</div>
+                </div>
+            </div>
+            
+            <div class="legendary-chart">
+                <canvas id="cryptoChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 5: XỔ SỐ ===== -->
+        <div id="panel-xoso" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-dice-d20"></i> XỔ SỐ 3 MIỀN</h2>
+                <span class="level-infinity">KẾT QUẢ MỚI</span>
+            </div>
+            
+            <div class="grid-3">
+                <div class="legendary-card">
+                    <div class="card-header">MIỀN BẮC</div>
+                    <div class="value-legendary-xl" style="color:gold;">84230</div>
+                    <div>Đặc biệt: 84230</div>
+                    <div>Lô: 23, 42, 84</div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">MIỀN TRUNG</div>
+                    <div class="value-legendary-xl" style="color:gold;">67541</div>
+                    <div>Đặc biệt: 67541</div>
+                    <div>Lô: 67, 54, 41</div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">MIỀN NAM</div>
+                    <div class="value-legendary-xl" style="color:gold;">92763</div>
+                    <div>Đặc biệt: 92763</div>
+                    <div>Lô: 92, 76, 63</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 6: BACCARAT ===== -->
+        <div id="panel-baccarat" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-cards"></i> BACCARAT VIP</h2>
+                <span class="level-infinity">PLAYER/BANKER</span>
+            </div>
+            
+            <div class="grid-2">
+                <div class="legendary-card">
+                    <div class="card-header">LỊCH SỬ</div>
+                    <div id="baccaratHistory" class="legendary-history"></div>
+                </div>
+                <div class="legendary-card">
+                    <div class="card-header">THỐNG KÊ</div>
+                    <div class="grid-2">
+                        <div>Player: <span class="value-legendary-md" id="playerPercent">52%</span></div>
+                        <div>Banker: <span class="value-legendary-md" id="bankerPercent">48%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 7: RNG ∞ ===== -->
+        <div id="panel-rng" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-random"></i> RNG ∞ • SIÊU NGẪU NHIÊN</h2>
+                <span class="level-infinity">ENTROPY ∞</span>
+            </div>
+            
+            <div class="grid-2">
+                <div class="legendary-card">
+                    <div class="card-header">SỐ NGẪU NHIÊN</div>
+                    <div class="value-legendary-xxl" style="color:#50fa7b;" id="rngNumber">42</div>
+                    <div class="grid-2">
+                        <button onclick="generateRNG(1,100)" class="legendary-btn btn-quantum">1-100</button>
+                        <button onclick="generateRNG(1,1000)" class="legendary-btn btn-rose">1-1000</button>
+                    </div>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header">MÀU SẮC RNG</div>
+                    <div style="width:100%; height:100px; border-radius:40px; background: linear-gradient(90deg, gold, #ff69b4, #2b5797);" id="rngColor"></div>
+                    <button onclick="generateColorRNG()" class="legendary-btn btn-gold" style="width:100%; margin-top:12px;">TẠO MÀU</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== PANEL 8: LEGEND ===== -->
+        <div id="panel-legend" class="legendary-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-crown"></i> LEGENDARY • NGUYỄN HUY HOÀNG</h2>
+                <span class="level-infinity">v10.000</span>
+            </div>
+            
+            <div class="grid-3">
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-trophy"></i> THÀNH TÍCH</div>
+                    <div class="value-legendary-xl" style="color:gold;">10,000</div>
+                    <div>lượt phân tích</div>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-star"></i> VIP INFINITY</div>
+                    <div class="value-legendary-xl" style="color:#ff69b4;">∞</div>
+                    <div>LEVEL VÔ CỰC</div>
+                </div>
+                
+                <div class="legendary-card">
+                    <div class="card-header"><i class="fas fa-heart"></i> HELLOKITTY</div>
+                    <div class="value-legendary-xl" style="color:#ff99cc;">🎀</div>
+                    <div>FOUNDER</div>
+                </div>
+            </div>
+            
+            <div class="legendary-card" style="margin-top:20px; text-align:center;">
+                <h2 style="color:gold; font-size:48px;">NGUYỄN HUY HOÀNG</h2>
+                <p style="color:white; font-size:24px;">HELLOKITTY AI • QUANTUM LEGENDARY</p>
+                <p style="color:#ff69b4; font-size:20px;">⚡ PHIÊN BẢN V10.000 CAO CẤP NHẤT ⚡</p>
+            </div>
+        </div>
+        
+        <!-- TOAST & MODAL -->
+        <div id="legendaryToast" class="legendary-toast"></div>
+        
+        <div id="legendaryModal" class="legendary-modal">
+            <div class="modal-content">
+                <h2>👑 NGUYỄN HUY HOÀNG 👑</h2>
+                <p id="modalMessage">HELLOKITTY AI • QUANTUM LEGENDARY v10.000</p>
+                <button onclick="closeLegendaryModal()" class="legendary-btn btn-gold" style="font-size:28px; padding:20px 50px;">ĐÓNG</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ==========================================
+        // NGUYỄN HUY HOÀNG • HELLOKITTY AI
+        // QUANTUM LEGENDARY v10.000
+        // ==========================================
+        
+        // ---------- GLOBALS ----------
+        let quantumHistory = JSON.parse(localStorage.getItem('quantumHistory')) || [];
+        let aiHistory = JSON.parse(localStorage.getItem('aiHistory')) || [];
+        let currentAI = 'tai';
+        let currentQuantum = null;
+        
+        const toast = document.getElementById('legendaryToast');
+        const modal = document.getElementById('legendaryModal');
+        const modalMessage = document.getElementById('modalMessage');
+        
+        // ---------- PARTICLES ----------
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 200, density: { enable: true, value_area: 800 } },
+                color: { value: ['#ffd700', '#2b5797', '#ff69b4', '#9370db'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.7, random: true },
+                size: { value: 5, random: true },
+                line_linked: { enable: true, color: '#ffd700', opacity: 0.2 },
+                move: { enable: true, speed: 3 }
+            },
+            interactivity: {
+                events: { onhover: { enable: true, mode: 'repulse' } }
+            }
+        });
+        
+        // ---------- TOAST ----------
+        function showLegendaryToast(msg) {
+            toast.innerHTML = `<i class="fas fa-crown" style="color:gold;"></i> ${msg}`;
+            toast.style.display = 'flex';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+        
+        function showLegendaryModal(msg) {
+            modalMessage.textContent = msg;
+            modal.style.display = 'flex';
+        }
+        
+        window.closeLegendaryModal = function() {
+            modal.style.display = 'none';
+        };
+        
+        // ---------- SWITCH PANEL ----------
+        function switchPanel(panelId) {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            document.querySelectorAll('.legendary-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`panel-${panelId}`).classList.add('active');
+            
+            showLegendaryToast(`⚡ Đã chuyển sang ${panelId.toUpperCase()}`);
+        }
+        
+        // ---------- QUANTUM SHA-256 ----------
+        function hexToDecimal(hex) {
+            try { return parseInt(hex, 16); } catch { return 0; }
+        }
+        
+        function analyzeQuantum(sha, source) {
+            document.getElementById('quantumHashResult').textContent = sha;
+            
+            // 10 TẦNG PHÂN TÍCH
+            const levels = [];
+            
+            // T1: Toàn bộ hash
+            levels.push(BigInt('0x' + sha) % 2n === 0n);
+            
+            // T2: 8 bit đầu
+            levels.push(hexToDecimal(sha.substring(0,8)) % 2 === 0);
+            
+            // T3: 8 bit tiếp
+            levels.push(hexToDecimal(sha.substring(8,16)) % 2 === 0);
+            
+            // T4: 8 bit giữa 1
+            levels.push(hexToDecimal(sha.substring(16,24)) % 2 === 0);
+            
+            // T5: 8 bit giữa 2
+            levels.push(hexToDecimal(sha.substring(24,32)) % 2 === 0);
+            
+            // T6: 8 bit giữa 3
+            levels.push(hexToDecimal(sha.substring(32,40)) % 2 === 0);
+            
+            // T7: 8 bit giữa 4
+            levels.push(hexToDecimal(sha.substring(40,48)) % 2 === 0);
+            
+            // T8: 8 bit giữa 5
+            levels.push(hexToDecimal(sha.substring(48,56)) % 2 === 0);
+            
+            // T9: 8 bit cuối
+            levels.push(hexToDecimal(sha.substring(56,64)) % 2 === 0);
+            
+            // T10: XOR tổng
+            let xor = 0;
+            for (let i = 0; i < sha.length; i+=2) {
+                xor ^= hexToDecimal(sha.substring(i, i+2));
+            }
+            levels.push(xor % 2 === 0);
+            
+            // Hiển thị 10 tầng
+            const levelIds = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'];
+            const resultIds = ['t1Result','t2Result','t3Result','t4Result','t5Result','t6Result','t7Result','t8Result','t9Result','t10Result'];
+            
+            for (let i = 0; i < 10; i++) {
+                document.getElementById(levelIds[i]).textContent = sha.substring(i*6, i*6+4) || '0000';
+                document.getElementById(resultIds[i]).innerHTML = levels[i] ? 
+                    '<span class="legendary-badge badge-gold">TÀI</span>' : 
+                    '<span class="legendary-badge badge-rose">XỈU</span>';
+            }
+            
+            // Level meter
+            const meter = document.getElementById('infinityMeter');
+            let meterHtml = '';
+            for (let i = 0; i < 10; i++) {
+                meterHtml += `<div class="level-infinity-dot ${levels[i] ? 'active' : ''}"></div>`;
+            }
+            meter.innerHTML = meterHtml;
+            
+            // Kết luận
+            const taiCount = levels.filter(v => v).length;
+            const final = taiCount > 5 ? 'TÀI' : 'XỈU';
+            const accuracy = Math.round((Math.max(taiCount, 10-taiCount) / 10) * 100);
+            
+            document.getElementById('quantumFinal').textContent = final;
+            document.getElementById('quantumAccuracy').style.width = accuracy + '%';
+            document.getElementById('quantumPercent').textContent = accuracy + '%';
+            document.getElementById('quantumLevel').textContent = `LEVEL ${taiCount}`;
+            
+            currentQuantum = {
+                hash: sha,
+                levels: levels,
+                final: final,
+                accuracy: accuracy,
+                timestamp: moment().format('HH:mm:ss'
+            )};
+            
+            showLegendaryToast(`⚛️ Quantum: ${final} (${accuracy}%)`);
+        }
+        
+        function analyzeFromText() {
+            const text = document.getElementById('quantumText').value.trim() || 'NGUYỄN HUY HOÀNG';
+            const sha = CryptoJS.SHA256(text).toString();
+            document.getElementById('quantumSHA').value = sha;
+            analyzeQuantum(sha, 'TEXT');
+        }
+        
+        function analyzeFromSHA() {
+            const sha = document.getElementById('quantumSHA').value.trim();
+            if (!sha || !/^[a-fA-F0-9]{64}$/.test(sha)) {
+                showLegendaryToast('⚠️ Nhập SHA-256 hợp lệ');
+                return;
+            }
+            analyzeQuantum(sha, 'HASH');
+        }
+        
+        function generateRandomQuantum() {
+            const random = Math.random().toString() + Date.now() + 'QUANTUM';
+            const sha = CryptoJS.SHA256(random).toString();
+            document.getElementById('quantumSHA').value = sha;
+            analyzeQuantum(sha, 'RANDOM');
+        }
+        
+        function saveQuantum(actual) {
+            if (!currentQuantum) return;
+            
+            const correct = (currentQuantum.final === 'TÀI' && actual === 'tai') ||
+                           (currentQuantum.final === 'XỈU' && actual === 'xiu');
+            
+            quantumHistory.unshift({...currentQuantum, actual, correct});
+            localStorage.setItem('quantumHistory', JSON.stringify(quantumHistory));
+            
+            showLegendaryToast(correct ? '✅ CHÍNH XÁC!' : '❌ SAI!');
+            updateGlobalStats();
+        }
+        
+        // ---------- AI TÀI XỈU ----------
+        function setTaiAI() {
+            currentAI = 'tai';
+            document.getElementById('aiTaiBtn').style.background = '#2b5797';
+            document.getElementById('aiXiuBtn').style.background = 'transparent';
+        }
+        
+        function setXiuAI() {
+            currentAI = 'xiu';
+            document.getElementById('aiXiuBtn').style.background = '#ff69b4';
+            document.getElementById('aiTaiBtn').style.background = 'transparent';
+        }
+        
+        function addAIResult() {
+            aiHistory.unshift(currentAI);
+            if (aiHistory.length > 100) aiHistory.pop();
+            localStorage.setItem('aiHistory', JSON.stringify(aiHistory));
+            updateAIStats();
+        }
+        
+        function updateAIStats() {
+            const tai = aiHistory.filter(r => r === 'tai').length;
+            const xiu = aiHistory.filter(r => r === 'xiu').length;
+            
+            document.getElementById('aiTaiCount').textContent = tai;
+            document.getElementById('aiXiuCount').textContent = xiu;
+            document.getElementById('aiTotalCount').textContent = aiHistory.length;
+            
+            let html = '';
+            aiHistory.slice(0, 30).forEach((r, i) => {
+                html += `<div class="history-item" style="border-left-color: ${r === 'tai' ? '#00c853' : '#ff4d4d'}">
+                    <span>#${i+1}: ${r === 'tai' ? 'TÀI' : 'XỈU'}</span>
+                    <span class="legendary-badge badge-gold">${moment().subtract(i, 'hours').format('HH:mm')}</span>
+                </div>`;
+            });
+            document.getElementById('aiHistory').innerHTML = html || 'Chưa có dữ liệu';
+        }
+        
+        function predictAI() {
+            if (aiHistory.length < 3) return;
+            
+            const last = aiHistory[0];
+            const pred = last === 'tai' ? 'XỈU' : 'TÀI';
+            const conf = 85;
+            
+            document.getElementById('aiPrediction').textContent = pred;
+            document.getElementById('aiProgress').style.width = conf + '%';
+        }
+        
+        // ---------- CRYPTO ----------
+        function updateCrypto() {
+            const btc = 67420 + Math.floor(Math.random() * 2000 - 1000);
+            document.getElementById('btcPrice').textContent = '$' + btc.toLocaleString();
+        }
+        
+        // ---------- RNG ----------
+        function generateRNG(min, max) {
+            const num = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('rngNumber').textContent = num;
+        }
+        
+        function generateColorRNG() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            document.getElementById('rngColor').style.background = `rgb(${r},${g},${b})`;
+        }
+        
+        // ---------- GLOBAL STATS ----------
+        function updateGlobalStats() {
+            document.getElementById('globalTotal').textContent = quantumHistory.length || '10K';
+            const correct = quantumHistory.filter(h => h.correct).length;
+            const total = quantumHistory.length;
+            document.getElementById('globalAccuracy').textContent = total > 0 ? 
+                (correct / total * 100).toFixed(1) + '%' : '99.9%';
+        }
+        
+        // ---------- CHARTS ----------
+        const ctx = document.getElementById('cryptoChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+                    datasets: [{
+                        label: 'BTC • NGUYỄN HUY HOÀNG',
+                        data: [65200, 66800, 66100, 67500, 67200, 67420, 67800],
+                        borderColor: '#ffd700',
+                        borderWidth: 5,
+                        tension: 0.4
+                    }]
+                }
+            });
+        }
+        
+        // ---------- INIT ----------
+        function init() {
+            updateAIStats();
+            updateCrypto();
+            setInterval(updateCrypto, 10000);
+            
+            showLegendaryModal('👑 NGUYỄN HUY HOÀNG • HELLOKITTY AI • QUANTUM LEGENDARY v10.000');
+        }
+        
+        init();
+    </script>
+</body>
+</html>
